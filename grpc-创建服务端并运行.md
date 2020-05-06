@@ -12,11 +12,11 @@ protoc --go_out=plugins=grpc:../service Prod.proto
 eg: 
 * Prod.pb.go:
 `type ProdServiceServer interface {`
-	`GetProdStock(context.Context, *ProdRequest) (*ProdResponse, error)`
+    `GetProdStock(context.Context, *ProdRequest) (*ProdResponse, error)`
 `}`
 * ProdService.go:
 `func (this *ProdService) GetProdStock(context.Context, *ProdRequest) (*ProdResponse, error) {`
-	`return &ProdResponse{ProdStock: 20}, nil`
+    `return &ProdResponse{ProdStock: 20}, nil`
 `}`
 
 
