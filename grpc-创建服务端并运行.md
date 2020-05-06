@@ -11,8 +11,8 @@ protoc --go_out=plugins=grpc:../service Prod.proto
 实现pb.go文件中的接口；Prod.pb.go(interface) --> ProdService.go(func)
 
 ### 服务端入口， service.go
-实例rpc服务  rpcServer := grcp.NewServer()
-注册rpc服务  RegisterXXXXServer(rpcServer, new(XXXX))
-tcp监听  net.Listen
-rpc服务封装  rpcServer.Serve(listen)
+*  实例rpc服务  rpcServer := grcp.NewServer()
+*  注册rpc服务  RegisterXXXXServer(rpcServer, new(XXXX))
+*  tcp监听  net.Listen
+*  rpc服务封装  rpcServer.Serve(listen)
 
