@@ -8,7 +8,7 @@
 protoc --go_out=plugins=grpc:../service Prod.proto 
 
 ### 编写配套pb.go文件的service.go文件
-实现go文件中的接口；
+实现pb.go文件中的接口；
 eg: 
 * Prod.pb.go:
 `type ProdServiceServer interface {`
@@ -19,4 +19,11 @@ eg:
     `return &ProdResponse{ProdStock: 20}, nil`
 `}`
 
+### 服务端入口， service.go
+`	rpcServer := grpc.NewServer()`
+	`service.RegisterProdServiceServer(rpcServer, new(service.ProdService))`
+
+	`listen, _ := net.Listen("tcp", ":8081")`
+
+	`rpcServer.Serve(listen)`
 
