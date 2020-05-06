@@ -10,11 +10,11 @@ protoc --go_out=plugins=grpc:../service Prod.proto
 ### 编写配套pb.go文件的service.go文件
 实现go文件中的接口；
 eg: 
-Prod.pb.go:
+* Prod.pb.go:
 `type ProdServiceServer interface {`
 	`GetProdStock(context.Context, *ProdRequest) (*ProdResponse, error)`
 `}`
-ProdService.go:
+* ProdService.go:
 `func (this *ProdService) GetProdStock(context.Context, *ProdRequest) (*ProdResponse, error) {`
 	`return &ProdResponse{ProdStock: 20}, nil`
 `}`
